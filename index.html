@@ -23,15 +23,12 @@
         <label class="toggle">
           <input type="checkbox" id="linear-toggle" /> 用真實亮度混色
         </label>
-        <button type="button" id="calc-btn" class="primary" disabled>算出顏色！</button>
       </div>
 
       <details class="help">
         <summary>「用真實亮度混色」是什麼？</summary>
         <p>電腦記顏色用的數字，和光真正的亮度不太一樣：電腦把比較多的數字留給暗的顏色。打開這個選項，會先換成光真正的亮度再混色。黑白混在一起時，結果會比較亮，就像從很遠的地方看，顏色在眼睛裡混在一起的樣子。不確定的話，不用打開就好。</p>
       </details>
-
-      <p id="status" class="status" role="status" aria-live="polite"></p>
 
       <section id="drop-zone" class="drop-zone" aria-label="圖片">
         <p id="drop-hint" class="drop-hint">
@@ -59,11 +56,51 @@
         </div>
       </section>
 
+      <div class="calc-bar">
+        <button type="button" id="calc-btn" class="primary" disabled>算出顏色！</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
       <section id="results" class="results" hidden aria-label="算出來的顏色">
         <div class="swatch"></div>
         <div class="formats">
           <p id="result-meta" class="meta"></p>
           <dl id="format-list"></dl>
+        </div>
+
+        <div id="green-card" class="green-card">
+          <h2>這個顏色有多綠？</h2>
+          <p class="green-score">
+            <span id="green-percent" class="green-percent"></span>
+            <span id="green-level" class="green-level"></span>
+          </p>
+
+          <div class="meter" aria-hidden="true">
+            <div class="meter-even"><span>一樣多 33%</span></div>
+            <div id="green-marker" class="meter-marker"></div>
+          </div>
+          <div class="meter-ends" aria-hidden="true"><span>0%<br />沒有綠光</span><span>100%<br />只有綠光</span></div>
+
+          <div class="formula" aria-label="計算方法">
+            <div class="formula-line formula-def">
+              <span class="formula-op">綠色比例 =</span>
+              <span><span class="c-g">綠</span> ÷ (<span class="c-r">紅</span> + <span class="c-g">綠</span> + <span class="c-b">藍</span>)</span>
+            </div>
+            <div id="green-steps"></div>
+          </div>
+
+          <div class="green-explain">
+            <h3>這是怎麼算的？</h3>
+            <p>電腦上的每個顏色，都是用<b class="c-r">紅</b>、<b class="c-g">綠</b>、<b class="c-b">藍</b>三種光混出來的，就是 RGB 的三個數字。我們把三種光加起來當作「全部的光」，再看看<b class="c-g">綠光</b>佔了多少：</p>
+            <ul>
+              <li>三種光一樣多的時候（像灰色、白色），綠光剛好佔三分之一，大約 <b>33%</b>。</li>
+              <li>超過 33%，表示綠光比較多，顏色偏綠；越接近 <b>100%</b> 越綠。</li>
+              <li>少於 33%，表示紅光或藍光比較多。</li>
+              <li>深綠和淺綠只要「綠的比例」一樣，得到的數字就一樣，因為我們比的是比例，不是亮度。</li>
+            </ul>
+            <p class="green-note">小提醒：黃色是紅光加綠光混出來的，所以黃色也會得到大約 50%。</p>
+            <p class="green-note">（給大人：這叫「綠色色度座標」Green Chromatic Coordinate，GCC = G ÷ (R + G + B)，常用來觀察植物和森林有多綠。）</p>
+          </div>
         </div>
       </section>
     </main>

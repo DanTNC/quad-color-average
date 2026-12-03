@@ -30,4 +30,17 @@ export const TEXT = {
     (alpha < 1 ? `有些地方是透明的，平均起來大約 ${Math.round(alpha * 100)}% 不透明。` : ''),
 
   cornerTitle: (n, x, y) => `第 ${n} 個圓點（${x}, ${y}）`,
+
+  green: {
+    percent: (share) => (share === null ? '—' : `${(share * 100).toFixed(1)}%`),
+    cannotDivide: '全黑沒有光，0 不能當除數，所以算不出來',
+    levels: {
+      none: '全黑，沒有光可以比',
+      low: '不太綠（紅光或藍光比較多）',
+      even: '普通（三種光差不多）',
+      some: '有一點綠',
+      high: '很綠',
+      super: '超級綠！',
+    },
+  },
 };

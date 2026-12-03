@@ -15,6 +15,10 @@ Everything runs in the browser. The image never leaves your machine, and there i
   matching the shaded mask.
 - **用真實亮度混色 (linear light):** averages physical light instead of gamma-encoded sRGB values.
   A black/white 50:50 mix comes out `#BCBCBC` instead of `#808080`. A 「這是什麼？」 panel explains it on the page.
+- **這個顏色有多綠？** The result also shows the Green Chromatic Coordinate, `GCC = G ÷ (R + G + B)`,
+  on the displayed RGB, as a percentage. It comes with a meter (33% = equal R/G/B), a level word, the worked formula
+  with the colour's own numbers, and a kid-level explanation. Black (0 + 0 + 0) shows a "can't divide by 0" note.
+  Caveat: yellow also scores 50%.
 - Transparent pixels are alpha-weighted, and the mean opacity is reported.
 - Images above 16 megapixels are analysed at reduced resolution, which keeps iOS Safari within its canvas limit.
 - Layout: desktop (>1024 px), tablet (641–1024 px), phone (≤640 px), plus larger touch targets on any touch screen (`pointer: coarse`).
@@ -43,5 +47,7 @@ npm test           # unit tests (Node 20+, no install needed)
 | `js/geometry.js` | polygon scanline spans, bounding box, clamped translation |
 | `js/average.js` | alpha-weighted average of pixels inside a polygon |
 | `js/format.js` | the HEX / RGB rows and their hints |
+| `js/green.js` | green share (GCC) and its level |
+| `js/green-view.js` | draws the 「有多綠？」 card |
 | `js/quad-editor.js` | SVG overlay and draggable corner handles |
 | `js/app.js` | loading, layout, calculation, results |

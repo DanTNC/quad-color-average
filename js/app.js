@@ -5,6 +5,7 @@ import { rgbToHex } from './color.js';
 import { createQuadEditor } from './quad-editor.js';
 import { TEXT } from './text.js';
 import { renderGreen } from './green-view.js';
+import { renderLightness } from './lightness-view.js';
 
 /** Above this the pixel copy is downscaled; iOS Safari refuses larger canvases. */
 const MAX_ANALYSIS_PIXELS = 16_000_000;
@@ -31,6 +32,15 @@ const els = {
     level: $('green-level'),
     marker: $('green-marker'),
     steps: $('green-steps'),
+  },
+  lightness: {
+    card: $('light-card'),
+    percent: $('light-percent'),
+    level: $('light-level'),
+    grayChip: $('light-gray-chip'),
+    grayValue: $('light-gray-value'),
+    marker: $('light-marker'),
+    steps: $('light-steps'),
   },
 };
 
@@ -160,6 +170,7 @@ function renderResults({ color, alpha, pixels }) {
   els.meta.textContent = TEXT.resultMeta(pixels, els.linearToggle.checked, alpha);
   els.formatList.replaceChildren(...formatColor(color).map(formatRow));
   renderGreen(els.green, color);
+  renderLightness(els.lightness, color);
   els.results.hidden = false;
   els.results.classList.remove('stale');
 }

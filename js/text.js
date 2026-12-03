@@ -31,8 +31,19 @@ export const TEXT = {
 
   cornerTitle: (n, x, y) => `第 ${n} 個圓點（${x}, ${y}）`,
 
+  percent: (share) => (share === null ? '—' : `${(share * 100).toFixed(1)}%`),
+
+  lightness: {
+    levels: {
+      veryDark: '很暗',
+      dark: '有點暗',
+      medium: '不暗也不亮',
+      light: '有點亮',
+      veryLight: '很亮！',
+    },
+  },
+
   green: {
-    percent: (share) => (share === null ? '—' : `${(share * 100).toFixed(1)}%`),
     cannotDivide: '全黑沒有光，0 不能當除數，所以算不出來',
     levels: {
       none: '全黑，沒有光可以比',

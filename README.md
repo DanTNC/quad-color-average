@@ -19,6 +19,9 @@ Everything runs in the browser. The image never leaves your machine, and there i
   on the displayed RGB, as a percentage. It comes with a meter (33% = equal R/G/B), a level word, the worked formula
   with the colour's own numbers, and a kid-level explanation. Black (0 + 0 + 0) shows a "can't divide by 0" note.
   Caveat: yellow also scores 50%.
+- **這個顏色有多亮？** In the same format, the result also shows BT.601 luma,
+  `(0.299 × R + 0.587 × G + 0.114 × B) ÷ 255`, as a percentage. It comes with a black-to-white meter, the black-and-white
+  gray it would become, and every multiplication worked out exactly (integer thousandths, so the steps match a calculator).
 - Transparent pixels are alpha-weighted, and the mean opacity is reported.
 - Images above 16 megapixels are analysed at reduced resolution, which keeps iOS Safari within its canvas limit.
 - Layout: desktop (>1024 px), tablet (641–1024 px), phone (≤640 px), plus larger touch targets on any touch screen (`pointer: coarse`).
@@ -49,5 +52,8 @@ npm test           # unit tests (Node 20+, no install needed)
 | `js/format.js` | the HEX / RGB rows and their hints |
 | `js/green.js` | green share (GCC) and its level |
 | `js/green-view.js` | draws the 「有多綠？」 card |
+| `js/lightness.js` | lightness (BT.601 luma) and its level |
+| `js/lightness-view.js` | draws the 「有多亮？」 card |
+| `js/formula-dom.js` | shared builders for the worked-formula rows |
 | `js/quad-editor.js` | SVG overlay and draggable corner handles |
 | `js/app.js` | loading, layout, calculation, results |

@@ -68,14 +68,14 @@
           <dl id="format-list"></dl>
         </div>
 
-        <div id="green-card" class="green-card">
+        <div id="green-card" class="metric-card green-card">
           <h2>這個顏色有多綠？</h2>
-          <p class="green-score">
-            <span id="green-percent" class="green-percent"></span>
-            <span id="green-level" class="green-level"></span>
+          <p class="metric-score">
+            <span id="green-percent" class="metric-percent"></span>
+            <span id="green-level" class="metric-level"></span>
           </p>
 
-          <div class="meter" aria-hidden="true">
+          <div class="meter meter-green" aria-hidden="true">
             <div class="meter-even"><span>一樣多 33%</span></div>
             <div id="green-marker" class="meter-marker"></div>
           </div>
@@ -89,7 +89,7 @@
             <div id="green-steps"></div>
           </div>
 
-          <div class="green-explain">
+          <div class="metric-explain">
             <h3>這是怎麼算的？</h3>
             <p>電腦上的每個顏色，都是用<b class="c-r">紅</b>、<b class="c-g">綠</b>、<b class="c-b">藍</b>三種光混出來的，就是 RGB 的三個數字。我們把三種光加起來當作「全部的光」，再看看<b class="c-g">綠光</b>佔了多少：</p>
             <ul>
@@ -98,8 +98,47 @@
               <li>少於 33%，表示紅光或藍光比較多。</li>
               <li>深綠和淺綠只要「綠的比例」一樣，得到的數字就一樣，因為我們比的是比例，不是亮度。</li>
             </ul>
-            <p class="green-note">小提醒：黃色是紅光加綠光混出來的，所以黃色也會得到大約 50%。</p>
-            <p class="green-note">（給大人：這叫「綠色色度座標」Green Chromatic Coordinate，GCC = G ÷ (R + G + B)，常用來觀察植物和森林有多綠。）</p>
+            <p class="metric-note">小提醒：黃色是紅光加綠光混出來的，所以黃色也會得到大約 50%。</p>
+            <p class="metric-note">（給大人：這叫「綠色色度座標」Green Chromatic Coordinate，GCC = G ÷ (R + G + B)，常用來觀察植物和森林有多綠。）</p>
+          </div>
+        </div>
+
+        <div id="light-card" class="metric-card light-card">
+          <h2>這個顏色有多亮？</h2>
+          <p class="metric-score">
+            <span id="light-percent" class="metric-percent"></span>
+            <span id="light-level" class="metric-level"></span>
+          </p>
+          <p class="gray-preview">
+            變成黑白照片時，會是這個灰色：
+            <span id="light-gray-chip" class="gray-chip" aria-hidden="true"></span>
+            <code id="light-gray-value"></code>
+          </p>
+
+          <div class="meter meter-light" aria-hidden="true">
+            <div id="light-marker" class="meter-marker"></div>
+          </div>
+          <div class="meter-ends" aria-hidden="true"><span>0%<br />全黑</span><span>100%<br />全白</span></div>
+
+          <div class="formula" aria-label="計算方法">
+            <div class="formula-line formula-def">
+              <span class="formula-op">亮度 =</span>
+              <span><span class="term">(0.299 × <span class="c-r">紅</span></span> + <span class="term">0.587 × <span class="c-g">綠</span></span> + <span class="term">0.114 × <span class="c-b">藍</span>)</span> <span class="term">÷ 255</span></span>
+            </div>
+            <div id="light-steps"></div>
+          </div>
+
+          <div class="metric-explain">
+            <h3>這是怎麼算的？</h3>
+            <p>我們的眼睛看三種光的感覺不一樣：<b class="c-g">綠光</b>看起來最亮，<b class="c-r">紅光</b>第二，<b class="c-b">藍光</b>看起來最暗。所以算亮度的時候，綠光算比較多分，藍光算比較少分：</p>
+            <ul>
+              <li><b class="c-g">綠</b>乘以 <b>0.587</b>（大約佔六成）</li>
+              <li><b class="c-r">紅</b>乘以 <b>0.299</b>（大約佔三成）</li>
+              <li><b class="c-b">藍</b>乘以 <b>0.114</b>（大約佔一成）</li>
+              <li>三個加起來最多是 255（全白的時候），所以再除以 255，就變成 <b>0%</b>（全黑）到 <b>100%</b>（全白）。</li>
+            </ul>
+            <p class="metric-note">小實驗：把彩色照片變成黑白照片時，電腦就是用這個方法算出每個點要多灰。上面的灰色方塊，就是這個顏色變成黑白以後的樣子。</p>
+            <p class="metric-note">（給大人：這是 ITU-R BT.601 的 luma，Y′ = 0.299R′ + 0.587G′ + 0.114B′，用 sRGB 編碼值計算，不是線性的相對亮度。）</p>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export function span(className, text) {
   return el;
 }
 
-/** A piece of a formula that must not be split across lines, e.g. "0.299 × 76". */
+/** A piece of a formula that must not be split across lines, e.g. "÷ 3 ÷ 255". */
 export function term(...children) {
   const el = document.createElement('span');
   el.className = 'term';

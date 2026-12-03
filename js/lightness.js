@@ -1,18 +1,19 @@
 import { toByte } from './color.js';
 
 /**
- * "How light is it?" — luma from ITU-R BT.601, the classic formula for
- * turning a colour photo into black and white:
+ * "How light is it?" — the plain average of the three channels:
  *
- *     lightness = (0.299 × R + 0.587 × G + 0.114 × B) ÷ 255
+ *     lightness = (R + G + B) ÷ 3 ÷ 255  =  (R + G + B) ÷ 765
  *
- * Green weighs most and blue least because that is how bright each light
- * looks to our eyes. Computed on the rounded bytes the page shows, with
- * integer thousandths, so every worked step is exact and calculator-checkable.
+ * Every channel counts the same. (Our eyes see green as brighter than blue,
+ * so pure green and pure blue both score 33.3% here; the page says so.)
+ * Computed on the rounded bytes the page shows, so the worked steps match a
+ * calculator.
  */
 
-/** Weights in thousandths (they add up to 1000). */
-export const LUMA_WEIGHTS = Object.freeze({ r: 299, g: 587, b: 114 });
+const CHANNELS = 3;
+const MAX_BYTE = 255;
+export const MAX_TOTAL = CHANNELS * MAX_BYTE; // 765
 
 /** Lower bounds of each level, checked from the top. */
 const LEVELS = [
@@ -26,21 +27,8 @@ export function lightness(rgb) {
   const r = toByte(rgb.r);
   const g = toByte(rgb.g);
   const b = toByte(rgb.b);
-  const thousandths = {
-    r: LUMA_WEIGHTS.r * r,
-    g: LUMA_WEIGHTS.g * g,
-    b: LUMA_WEIGHTS.b * b,
-  };
-  const sum = thousandths.r + thousandths.g + thousandths.b;
-  return {
-    r,
-    g,
-    b,
-    parts: { r: thousandths.r / 1000, g: thousandths.g / 1000, b: thousandths.b / 1000 },
-    luma: sum / 1000,
-    share: sum / 255000,
-    gray: toByte(sum / 1000),
-  };
+  const total = r + g + b;
+  return { r, g, b, total, share: total / MAX_TOTAL, gray: toByte(total / CHANNELS) };
 }
 
 /** 'veryDark' | 'dark' | 'medium' | 'light' | 'veryLight' */

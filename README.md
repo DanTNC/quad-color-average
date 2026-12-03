@@ -19,9 +19,9 @@ Everything runs in the browser. The image never leaves your machine, and there i
   on the displayed RGB, as a percentage. It comes with a meter (33% = equal R/G/B), a level word, the worked formula
   with the colour's own numbers, and a kid-level explanation. Black (0 + 0 + 0) shows a "can't divide by 0" note.
   Caveat: yellow also scores 50%.
-- **這個顏色有多亮？** In the same format, the result also shows BT.601 luma,
-  `(0.299 × R + 0.587 × G + 0.114 × B) ÷ 255`, as a percentage. It comes with a black-to-white meter, the black-and-white
-  gray it would become, and every multiplication worked out exactly (integer thousandths, so the steps match a calculator).
+- **這個顏色有多亮？** In the same format, the result also shows the plain channel average,
+  `(R + G + B) ÷ 3 ÷ 255` (shown as `÷ 765` for an exact step), as a percentage. It comes with a black-to-white meter
+  and the average gray. All channels count equally, so pure green and pure blue both score 33.3%; the page notes this.
 - Transparent pixels are alpha-weighted, and the mean opacity is reported.
 - Images above 16 megapixels are analysed at reduced resolution, which keeps iOS Safari within its canvas limit.
 - Layout: desktop (>1024 px), tablet (641–1024 px), phone (≤640 px), plus larger touch targets on any touch screen (`pointer: coarse`).
@@ -39,8 +39,14 @@ The page uses ES modules, which browsers will not load from `file://`. Serve the
 
 ```bash
 npm start          # python3 -m http.server 8000 → http://localhost:8000
-npm test           # unit tests (Node 20+, no install needed)
+npm run stamp      # after editing any CSS/JS: refresh the ?v= hashes in index.html
+npm test           # unit tests (Node 20+, no install needed); fails if you forgot to stamp
 ```
+
+**Why the stamping:** GitHub Pages serves every file with `Cache-Control: max-age=600`. Without versioned URLs, a
+browser can pair a fresh `index.html` with the old CSS/JS for up to 10 minutes after a deploy, and the page shows up
+half-styled or broken. `npm run stamp` puts a content hash on the stylesheet and entry script, and adds an import map
+for every module (`scripts/asset-versions.mjs`), so a changed file always gets a new URL.
 
 | File | Role |
 |---|---|
@@ -52,7 +58,7 @@ npm test           # unit tests (Node 20+, no install needed)
 | `js/format.js` | the HEX / RGB rows and their hints |
 | `js/green.js` | green share (GCC) and its level |
 | `js/green-view.js` | draws the 「有多綠？」 card |
-| `js/lightness.js` | lightness (BT.601 luma) and its level |
+| `js/lightness.js` | lightness ((R + G + B) ÷ 3 ÷ 255) and its level |
 | `js/lightness-view.js` | draws the 「有多亮？」 card |
 | `js/formula-dom.js` | shared builders for the worked-formula rows |
 | `js/quad-editor.js` | SVG overlay and draggable corner handles |

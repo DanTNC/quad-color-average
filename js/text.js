@@ -34,6 +34,7 @@ export const TEXT = {
   percent: (share) => (share === null ? '—' : `${(share * 100).toFixed(1)}%`),
 
   lightness: {
+    combinedDivisor: '（因為 3 × 255 = 765）',
     levels: {
       veryDark: '很暗',
       dark: '有點暗',

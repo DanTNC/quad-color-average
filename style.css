@@ -408,6 +408,7 @@ dd code {
 .formula-line { display: grid; grid-template-columns: 6.2em 1fr; gap: 0.5rem; align-items: baseline; }
 .formula-op { text-align: right; color: var(--muted); font-weight: 600; }
 .term { white-space: nowrap; }
+.formula-aside { display: inline-block; margin-left: 0.5rem; color: var(--muted); font-size: 0.85em; white-space: nowrap; }
 .formula-result { font-size: 1.35rem; font-weight: 800; color: var(--tone); }
 
 .metric-explain p, .metric-explain ul { margin: 0.3rem 0; }

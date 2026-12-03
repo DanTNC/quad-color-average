@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>平均顏色小幫手</title>
+    <meta name="description" content="放一張圖片，用框框圈出一塊地方，馬上算出那一塊平均起來是什麼顏色（HEX 和 RGB）。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 7 27 4 24 27 8 24Z' fill='%23800080' stroke='%232563eb' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>平均顏色小幫手</h1>
+      <p>放一張圖片，拉動四個圓點把想要的地方圈起來，再按「算出顏色！」，就知道那一塊混在一起是什麼顏色。</p>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <label class="button" for="file-input">選一張圖片</label>
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <button type="button" id="reset-btn" disabled>圓點回到原位</button>
+        <label class="toggle">
+          <input type="checkbox" id="linear-toggle" /> 用真實亮度混色
+        </label>
+        <button type="button" id="calc-btn" class="primary" disabled>算出顏色！</button>
+      </div>
+
+      <details class="help">
+        <summary>「用真實亮度混色」是什麼？</summary>
+        <p>電腦記顏色用的數字，和光真正的亮度不太一樣：電腦把比較多的數字留給暗的顏色。打開這個選項，會先換成光真正的亮度再混色。黑白混在一起時，結果會比較亮，就像從很遠的地方看，顏色在眼睛裡混在一起的樣子。不確定的話，不用打開就好。</p>
+      </details>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="drop-zone" class="drop-zone" aria-label="圖片">
+        <p id="drop-hint" class="drop-hint">
+          把圖片拖進這裡，或按上面的「選一張圖片」。<br />
+          <small>（也可以按 Ctrl / ⌘ + V 貼上圖片）</small>
+        </p>
+        <div id="stage" class="stage" hidden>
+          <img id="image" alt="你放進來的圖片" draggable="false" />
+          <svg id="overlay" class="overlay" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="quad-stroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff5d73" />
+                <stop offset="0.35" stop-color="#f59e0b" />
+                <stop offset="0.7" stop-color="#10b981" />
+                <stop offset="1" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+            <path id="mask" class="mask" fill-rule="evenodd" />
+            <polygon id="quad" class="quad" />
+          </svg>
+          <button type="button" class="handle" aria-label="第 1 個圓點，可以拖拉，也可以用方向鍵移動">1</button>
+          <button type="button" class="handle" aria-label="第 2 個圓點，可以拖拉，也可以用方向鍵移動">2</button>
+          <button type="button" class="handle" aria-label="第 3 個圓點，可以拖拉，也可以用方向鍵移動">3</button>
+          <button type="button" class="handle" aria-label="第 4 個圓點，可以拖拉，也可以用方向鍵移動">4</button>
+        </div>
+      </section>
+
+      <section id="results" class="results" hidden aria-label="算出來的顏色">
+        <div class="swatch"></div>
+        <div class="formats">
+          <p id="result-meta" class="meta"></p>
+          <dl id="format-list"></dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      圖片只在你自己的電腦裡處理，不會傳到網路上。小方格（像素）的中心在框框裡，才會被算進去。
+    </footer>
+  </body>
+</html>

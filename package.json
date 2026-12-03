@@ -1,0 +1,11 @@
+{
+  "name": "quad-color-average",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static page: upload an image, mark a quadrilateral, get its average colour.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}
